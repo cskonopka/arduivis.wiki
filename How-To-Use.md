@@ -1,2 +1,0 @@
-* MaxMSP
-* Pure Data
