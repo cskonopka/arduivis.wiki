@@ -17,15 +17,30 @@ interface
 how to create a template
 ========
 1. Select the amount of inputs/outputs needed for your project
+
+    ![](http://i.imgur.com/RnDj31i.png)
+
 2. Create template
+
+     ![](http://i.imgur.com/3J5xe4W.png)
+
 3. You're done!
 
 When a template is created, the number of inputs and outputs are dynamically created in MaxMSP. Simultaneously an Arduino script is created based on the number of inputs/outputs provided. At this point it is a clean slate so the user can decided to either use MaxMSP as their tool to test a project 
 
 how to use the template
 ========
-1. Press update to refresh the menu, select the board connected and wait 2 seconds
+
+![](http://i.imgur.com/wGO401Q.png)
+
+1. Press "update: to refresh the menu & select the board connected; wait 2 seconds
+
+    ![](http://i.imgur.com/k2vZduy.png)
+
 2. Start polling
+
+    ![](http://i.imgur.com/Z6Y4h45.png)
+
 3. You're done!
 
 At this point the data should be flowing between Max and the Arduino, providing a real-time link for rapid-prototyping. 
