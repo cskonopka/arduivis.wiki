@@ -1,7 +1,8 @@
 # Example Template
 
+![](http://i.imgur.com/kPm10Kc.png)
 
-# Inputs
+## Inputs
 
 ![](http://i.imgur.com/Gt5pagC.png)
 
@@ -17,6 +18,13 @@
 
   What this does is parse an individual integer from the buffer. So if you had one slider, you would just need one line of "Serial.parseInt();". If you had two sliders, you would need two "Serial.parseInt();" lines, so on and so forth. Below is an example of two sliders being packed using [pak] and the corresponding Arduino code which reads these two sliders. From here, this code can be used for anything from controlling motors, LEDs, algorithm prototypes, etc.
 
+
+### single-input formatting
+
+
+
+### multiple-input formatting 
+
 ![](http://i.imgur.com/T4coDHu.png)
 
     void setup(){
@@ -27,6 +35,16 @@
      int ardvFromMax1 = Serial.parseInt();
     }; 
 
+
+## Outputs
+
+Creating outputs so that data from an Arduino can be read in Max is a lot easier but there is one caveat that needs to be understood and that is the use of the comma. Within Max the comma, due to how the ASCii is read, creates an extra placeholder which can create issues when packing several numbers you want to then use in Max. Instead of doubling the amount of output data, the way around this is just to add a space to a message that comes before a message with a carriage return. This being said, this formatting is very important with larger groupings but there is also a specific way single messages need to be formatted. 
+
+Parsing the values in Max is a different story in general since you need to convert the ASCii into an integer by reading the streaming values for carriage returns and grouping them properly. Then from there converting them from a symbol and finally into a tangible integer which can be used in Max. This formatting was originally created by cycling74 as part of their [serial] object help-file. No matter what, this is a necessary step to reading the values coming form the Arduino. The only thing that changes is how many values are to be unpacked from the buffer based on how many you sent out using the print messages in the Arduino code. This is where the comma-concept mentioned above comes into play. Below are two sections which breakdown how single and multiple output styles work.
+
+### single output messages
+
+To format a single message, it's easy. All you need to do is create the line of code below, a print message with carriage return (Serial.println). This ensures that the stream of data is read sequentially whereas using (Serial.print) will continually group the values and it becomes a lot more difficult to parse the necessary information. Below is a code example using a loop to increase and decrease the PWM of an LED while using "Serial.println" to send the data from the Arduino to Max followed by the 
 
 
 
