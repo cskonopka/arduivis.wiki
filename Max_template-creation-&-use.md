@@ -14,13 +14,13 @@ how to create an arduivis template
 
 When a template is created, the number of inputs and outputs are dynamically created in MaxMSP. Simultaneously an Arduino script is created based on the number of inputs/outputs provided. At this point it is a clean slate so the user can decided to either use MaxMSP as their tool to test a project. The code created for the template above is pasted below.
 
-void setup(){
- Serial.begin(9600);
-}
-void loop(){
- int ardvFromMax0 = Serial.parseInt();
- Serial.println(ardvFromMax0);
-}; 
+    void setup(){
+     Serial.begin(9600);
+    }
+    void loop(){
+     int ardvFromMax0 = Serial.parseInt();
+     Serial.println(ardvFromMax0);
+    }; 
 
 how to use the template
 ========
