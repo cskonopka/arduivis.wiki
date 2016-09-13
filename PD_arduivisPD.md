@@ -116,3 +116,13 @@ This example demonstrates a flow of data from sliders in PD, routed to an Arduin
       pdSlider3 = Serial.parseInt(); 
       pdSlider4 = Serial.parseInt(); 
     }
+
+# Ouputs
+
+## single output formatting
+
+![](http://i.imgur.com/RU8ddrT.png)
+
+## multiple output formatting
+
+![](http://i.imgur.com/5AUYwAr.png)
