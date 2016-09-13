@@ -53,139 +53,138 @@ Parsing the values in Max is a different story in general since you need to conv
 
 To format a single message, it's easy. All you need to do is create the line of code below, a print message with carriage return (Serial.println). This ensures that the stream of data is read sequentially whereas using (Serial.print) will continually group the values and it becomes a lot more difficult to parse the necessary information. Below is a code example using a loop to increase and decrease the PWM of an LED while using "Serial.println" to send the data from the Arduino to Max followed by the corresponding image.
 
-  void setup() 
-  {
-    // Create/open serial port  
-    Serial.begin(9600);      
-  
-    // Define LED mode 
-    // PWM LED    
-    pinMode(3, OUTPUT);
-  }
-  
-  void loop() 
-  { 
-    // Loop variables  
-    int lp = 0; 
+    void setup() 
+    {
+      // Create/open serial port  
+      Serial.begin(9600);      
     
-    // Loop #1  
-    // Incremental Loop
-    for(lp = 0; lp<=255; lp++)         // Create incremental loop
-    {
-      // Incremental loop values to LED
-      // Controls PWM fade
-      analogWrite(3,lp);
-  
-      // Incremental loop values to serial buffer
-      // [serial] object
-      // to MaxMSP, from Arduino    
-      Serial.println(lp); 
-  
-      delay(10);
+      // Define LED mode 
+      // PWM LED    
+      pinMode(3, OUTPUT);
     }
-  
-    // Loop #2
-    // Decremental Loop  
-    for(lp = 255; lp>=0; lp--)    // Create decremental loop
-    {
-      // Deremental loop values to LED
-      // Controls PWM fade      
-      analogWrite(3,lp);   
-  
-      // Decremental loop values to serial buffer
-      // [serial] object
-      // to MaxMSP, from Arduino     
-      Serial.println(lp);  
-  
-      delay(10);
+    
+    void loop() 
+    { 
+      // Loop variables  
+      int lp = 0; 
+      
+      // Loop #1  
+      // Incremental Loop
+      for(lp = 0; lp<=255; lp++)         // Create incremental loop
+      {
+        // Incremental loop values to LED
+        // Controls PWM fade
+        analogWrite(3,lp);
+    
+        // Incremental loop values to serial buffer
+        // [serial] object
+        // to MaxMSP, from Arduino    
+        Serial.println(lp); 
+    
+        delay(10);
+      }
+    
+      // Loop #2
+      // Decremental Loop  
+      for(lp = 255; lp>=0; lp--)    // Create decremental loop
+      {
+        // Deremental loop values to LED
+        // Controls PWM fade      
+        analogWrite(3,lp);   
+    
+        // Decremental loop values to serial buffer
+        // [serial] object
+        // to MaxMSP, from Arduino     
+        Serial.println(lp);  
+    
+        delay(10);
+      }
     }
-  }
 
 ![](http://i.imgur.com/Cn0jKll.png)
 
 ### multiple output messages
 
-  void setup() 
-  { 
-    // Create/open serial port
-    Serial.begin(9600);  
-  
-    // Define LED mode 
-    // PWM LED  
-    pinMode(3, OUTPUT);     
-    pinMode(5, OUTPUT);     
-    pinMode(6, OUTPUT);     
-    pinMode(9, OUTPUT);     
-  }
-  
-  void loop() 
-  { 
-    // Loop variables
-    int lp;
-    int startIncrement = 0; 
-    int incrementLoopRange = 255; 
-    int startDecrement = 255;
-    int decrementLoopRange = 0;
-          
-  
-    // Loop Function        
-    lp = loopSystem(startIncrement, incrementLoopRange, startDecrement,   decrementLoopRange);
-  
-  }
-  
-  int loopSystem(int startIncrement, int incrementLoopRange, int startDecrement, int  decrementLoopRange)
-  {
-    int lp;
-  
-    // Loop #1
-    // Incremental Loop
-    for(lp = startIncrement; lp < incrementLoopRange; lp++)         
-    {
-      // Incremental loop values to LED
-      // Controls fade of 4 LEDs
-      analogWrite(3, lp);    
-      analogWrite(5, lp);
-      analogWrite(6, lp);
-      analogWrite(9, lp);
-  
-        // Incremental loop values to serial buffer
-        // [serial] object
-        // to MaxMSP, from Arduino
-        Serial.print(lp);
-        Serial.print(" ");
-        Serial.print(lp);
-        Serial.print(" ");
-        Serial.print(lp);
-        Serial.print(" ");
-        Serial.println(lp);
-  
-          delay(10);
+    void setup() 
+    { 
+      // Create/open serial port
+      Serial.begin(9600);  
+    
+      // Define LED mode 
+      // PWM LED  
+      pinMode(3, OUTPUT);     
+      pinMode(5, OUTPUT);     
+      pinMode(6, OUTPUT);     
+      pinMode(9, OUTPUT);     
     }
-  
-    // Loop #2
-    // Decremental Loop
-    for(lp = startDecrement; lp > decrementLoopRange; lp--)    
-    {
-      // Deremental loop values to LED
-      // Controls fade of 4 LEDs
-      analogWrite(3, lp);    
-      analogWrite(5, lp);
-      analogWrite(6, lp);
-      analogWrite(9, lp);
-  
-        // Decremental loop values to serial buffer
-        // [serial] object
-        // to MaxMSP, from Arduino  
-        Serial.print(lp);    
-        Serial.print(" ");      
-        Serial.print(lp);
-        Serial.print(" ");      
-        Serial.print(lp);
-        Serial.print(" ");      
-        Serial.println(lp);
-  
-          delay(10);
+    
+    void loop() 
+    { 
+      // Loop variables
+      int lp;
+      int startIncrement = 0; 
+      int incrementLoopRange = 255; 
+      int startDecrement = 255;
+      int decrementLoopRange = 0;
+            
+    
+      // Loop Function        
+      lp = loopSystem(startIncrement, incrementLoopRange, startDecrement,     decrementLoopRange);
+    
     }
-  }
-
+    
+    int loopSystem(int startIncrement, int incrementLoopRange, int startDecrement, int    decrementLoopRange)
+    {
+      int lp;
+    
+      // Loop #1
+      // Incremental Loop
+      for(lp = startIncrement; lp < incrementLoopRange; lp++)         
+      {
+        // Incremental loop values to LED
+        // Controls fade of 4 LEDs
+        analogWrite(3, lp);    
+        analogWrite(5, lp);
+        analogWrite(6, lp);
+        analogWrite(9, lp);
+    
+          // Incremental loop values to serial buffer
+          // [serial] object
+          // to MaxMSP, from Arduino
+          Serial.print(lp);
+          Serial.print(" ");
+          Serial.print(lp);
+          Serial.print(" ");
+          Serial.print(lp);
+          Serial.print(" ");
+          Serial.println(lp);
+    
+            delay(10);
+      }
+    
+      // Loop #2
+      // Decremental Loop
+      for(lp = startDecrement; lp > decrementLoopRange; lp--)    
+      {
+        // Deremental loop values to LED
+        // Controls fade of 4 LEDs
+        analogWrite(3, lp);    
+        analogWrite(5, lp);
+        analogWrite(6, lp);
+        analogWrite(9, lp);
+    
+          // Decremental loop values to serial buffer
+          // [serial] object
+          // to MaxMSP, from Arduino  
+          Serial.print(lp);    
+          Serial.print(" ");      
+          Serial.print(lp);
+          Serial.print(" ");      
+          Serial.print(lp);
+          Serial.print(" ");      
+          Serial.println(lp);
+    
+            delay(10);
+      }
+    }
 ![](http://i.imgur.com/yb8qCiI.png)
