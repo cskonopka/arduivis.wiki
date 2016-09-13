@@ -1,3 +1,15 @@
+# interface
+
+![](http://i.imgur.com/gHJDoOm.png)
+
+- i: number of inputs
+- o: number of outputs
+- create template: dynamically renders a new template
+- open: observe newly rendered template code
+- save: save the newly rendered code to disk
+- clear: removes the newly rendered code from the buffer
+- wipe: removes arduivis template from the patcher
+
 # how to create an arduivis template
 
 1. Select the amount of inputs/outputs needed for your project
