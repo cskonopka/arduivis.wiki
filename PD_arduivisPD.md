@@ -38,11 +38,6 @@ At this point the data should be flowing between PD and the Arduino, providing a
       // Parse incoming Pure Data slider values
       // from Pure Data, to Arduino   
         pdSlider = Serial.parseInt();  
-    
-      // Pure Data Slider values to serial buffer
-      // [comport] object
-      // to Pure Data, from Arduino       
-        Serial.println(pdSlider);  
     }
 
 ## multiple input formatting
