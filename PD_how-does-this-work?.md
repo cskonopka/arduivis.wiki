@@ -1,8 +1,14 @@
+## Inputs
+
+### single input formatting
+
+
+### multiple input formatting
+
+
 ## Outputs
 
 ### single output formatting
-
-![](http://i.imgur.com/jF7DygW.png)
 
     void setup() 
     {
@@ -48,9 +54,9 @@
       }
     }
 
-### multiple output formatting
+![](http://i.imgur.com/jF7DygW.png)
 
-![](http://i.imgur.com/C6qpq1A.png)
+### multiple output formatting
 
     void setup() 
     {
@@ -131,3 +137,5 @@
         delay(10);
       }
     }
+
+![](http://i.imgur.com/C6qpq1A.png)
