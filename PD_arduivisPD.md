@@ -3,11 +3,11 @@ arduivisPD is a template paradigm that streamlines the interconnectivity potenti
 how to use the template
 ========
 
-1. Press "update: to refresh the menu & select the board connected; wait 2 seconds
+1. Press "device" to find the correct device number and type the number into the number box above "open" to make the connection; wait 2 seconds
 
     ![](http://i.imgur.com/0B7Xk45.png)
 
-2. Start polling
+2. Start polling.
 
     ![](http://i.imgur.com/Yox4Zdx.png)
 
