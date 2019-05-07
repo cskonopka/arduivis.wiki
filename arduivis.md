@@ -19,12 +19,6 @@ arduivis is a bi-directional communication paradigm for programming languages & 
 ## Arduino code
 ![arduivis-codegen-arduino](https://i.ibb.co/hVN9yD0/arduivis-codegen-arduino.png)
 
-## Inputs (Correlation between Max & Arduino)
-![arduivis-codegen-inputs](https://i.ibb.co/XCS9wQs/arduivis-codegen-inputs.png)
-
-## Outputs (Correlation between Max & Arduino)
-![arduivis-codegen-outputs](https://i.ibb.co/7jRtBRC/arduivis-codegen-outputs.png)
-
 # Max patch
 ![arduivis-codegen-max](https://i.ibb.co/kDnxYgr/arduivis-codegen-max.png)
 
@@ -42,14 +36,7 @@ arduivis is a bi-directional communication paradigm for programming languages & 
 
 *Example:* 
 
-*[pak 0 0 0 0]*
-
-```
-int ardvFromMax0 = Serial.parseInt();
-int ardvFromMax1 = Serial.parseInt();
-int ardvFromMax2 = Serial.parseInt();
-int ardvFromMax3 = Serial.parseInt();
-```
+![arduivis-codegen-inputs](https://i.ibb.co/XCS9wQs/arduivis-codegen-inputs.png)
 
 **[qmetro]** - Master clock for controlling the flow of data between Max and the Arduino. The slowest rate available is *50 milliseconds*, going below that will cause the Serial buffer to back up.
 
@@ -72,14 +59,4 @@ int ardvFromMax3 = Serial.parseInt();
 
 *Example*
 
-*[unpack 0 0 0 0 0 0 0]*
-
-``` 
-Serial.print(ardvFromMax0);
-Serial.print(ardvFromMax1);
-Serial.print(ardvFromMax2);
-Serial.print(ardvFromMax3);
-Serial.print(ardvFromMax4);
-Serial.print(ardvFromMax5);
-Serial.println(ardvFromMax6);
-```
+![arduivis-codegen-outputs](https://i.ibb.co/7jRtBRC/arduivis-codegen-outputs.png)
