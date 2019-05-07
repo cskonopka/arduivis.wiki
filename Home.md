@@ -32,6 +32,7 @@ arduivis is a bi-directional communication paradigm for programming languages & 
 ![arduivis-codegen-boardsetup](https://i.ibb.co/Rz86J27/arduivis-codegen-boardsetup.png)
 
 **update** - Update the [umenu] with available boards.
+
 **umenu** - Select the board.
 
 ## Input parsing
