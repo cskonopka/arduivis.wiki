@@ -4,6 +4,9 @@
 ### Board setup
 ![arduivis-codegen-boardsetup](https://i.ibb.co/Rz86J27/arduivis-codegen-boardsetup.png)
 
+**update** - Update the [umenu] with available boards.
+**umenu** - Select the board.
+
 ### Input parsing
 ![arduivis-codegen-inputparse](https://i.ibb.co/3Bspdfx/arduivis-codegen-inputparse2.png)
 
