@@ -29,12 +29,26 @@ int ardvFromMax3 = Serial.parseInt();
 ### Output parsing
 ![arduivis-codegen-ouptutparse](https://i.ibb.co/rvBbrk2/arduivis-codegen-ouptutparse2.png)
 
-**[sel 13 10]** - Receive a data stream through [serial] and from the Arduino. The rightmost outlet loads the [zl.group 1000] object with a data packet. Every time a carriage return is detected, the leftmost outlet triggers the [zl.group 1000] object. Data does not move to [iota] until a carriage return triggers it.
+**[sel 13 10]** - Receive a data stream through [serial] and from the Arduino. The rightmost outlet loads the [zl group 1000] object with a data packet. Every time a carriage return is detected, the leftmost outlet triggers the [zl group 1000] object. Data does not move to [iota] until a carriage return triggers it.
 
-**[zl group 1000]** 
+**[zl group 1000]** - Output a list after N items are received. The number *1000* determines the largest data packet it will output. The large number is used as an output buffer as to not choke the output stream from [serial].
 
-**[iota]**
+**[iota]** - Converts integers to UTF-8 (Unicode) characters that acts as a *symbol*.
 
-**[fromsymbol]**
+**[fromsymbol]** - Convert a *symbol* into numbers/messages.
 
-**[unpack]**
+**[unpack]** - Break the stream of data into individual messages.
+
+*Example*
+
+[unpack 0 0 0 0 0 0 0]
+
+``` 
+Serial.print(ardvFromMax0);
+Serial.print(ardvFromMax1);
+Serial.print(ardvFromMax2);
+Serial.print(ardvFromMax3);
+Serial.print(ardvFromMax4);
+Serial.print(ardvFromMax5);
+Serial.println(ardvFromMax6);
+```
