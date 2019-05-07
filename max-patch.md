@@ -41,7 +41,7 @@ int ardvFromMax3 = Serial.parseInt();
 
 *Example*
 
-[unpack 0 0 0 0 0 0 0]
+*[unpack 0 0 0 0 0 0 0]*
 
 ``` 
 Serial.print(ardvFromMax0);
